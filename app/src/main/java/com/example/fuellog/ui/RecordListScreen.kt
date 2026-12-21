@@ -95,7 +95,6 @@ fun RecordListScreen(viewModel: MainViewModel, modifier: Modifier = Modifier) {
                     Icon(Icons.Filled.Add, contentDescription = "新增")
                 }
             }
-        )
     ) { padding ->
         Column(Modifier.padding(padding).fillMaxSize()) {
             // 筛选提示条
