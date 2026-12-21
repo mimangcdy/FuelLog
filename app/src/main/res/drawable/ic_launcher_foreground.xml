@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- 加油枪图标 -->
+    <group
+        android:translateX="24"
+        android:translateY="24"
+        android:scaleX="0.55"
+        android:scaleY="0.55">
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M40,12h16v10h6c4.42,0 8,3.58 8,8v22c0,2.21 -1.79,4 -4,4h-4v12c0,2.21 -1.79,4 -4,4H42c-2.21,0 -4,-1.79 -4,-4V56h-4c-2.21,0 -4,-1.79 -4,-4V30c0,-4.42 3.58,-8 8,-8h2V12zM44,22h20v-6H44v6zM38,30v22h32V30c0,-2.21 -1.79,-4 -4,-4H42c-2.21,0 -4,1.79 -4,4z" />
+    </group>
+</vector>
