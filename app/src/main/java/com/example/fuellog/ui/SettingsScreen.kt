@@ -20,6 +20,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SegmentedButton
+import androidx.compose.material3.SegmentedButtonDefaults
 import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
@@ -113,10 +114,11 @@ fun SettingsScreen(viewModel: MainViewModel, modifier: Modifier = Modifier) {
                     Text("小数位数", style = MaterialTheme.typography.bodyLarge)
                     Spacer(Modifier.height(8.dp))
                     SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
-                        listOf(0, 1, 2, 3).forEach { p ->
+                        listOf(0, 1, 2, 3).forEachIndexed { index, p ->
                             SegmentedButton(
                                 selected = decimalPlaces == p,
-                                onClick = { viewModel.setDecimalPlaces(p) }
+                                onClick = { viewModel.setDecimalPlaces(p) },
+                                shape = SegmentedButtonDefaults.itemShape(index = index, count = 4)
                             ) {
                                 Text("$p 位")
                             }

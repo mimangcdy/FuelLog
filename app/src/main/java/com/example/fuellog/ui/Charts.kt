@@ -25,13 +25,13 @@ fun LineChart(
         EmptyChartHint(modifier)
         return
     }
+    val gridColor = MaterialTheme.colorScheme.outlineVariant
     Canvas(modifier = modifier.fillMaxWidth().height(220.dp)) {
         val values = points.map { it.second }
         val min = values.minOrNull() ?: 0.0
         val max = values.maxOrNull() ?: 1.0
         val range = if (max - min < 1e-9) 1.0 else max - min
 
-        val gridColor = MaterialTheme.colorScheme.outlineVariant
         val leftPad = 16.dp.toPx()
         val bottomPad = 24.dp.toPx()
         val topPad = 12.dp.toPx()
