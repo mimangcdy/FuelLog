@@ -8,8 +8,6 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -22,10 +20,16 @@ jobs:
 
       - name: Set up Android SDK
         run: |
-          echo "ANDROID_HOME=${ANDROID_SDK_ROOT}" >> $GITHUB_ENV
-          echo "ANDROID_SDK_ROOT=${ANDROID_SDK_ROOT}" >> $GITHUB_ENV
-          echo "Installed SDK platforms:"
-          ls "${ANDROID_SDK_ROOT}/platforms" 2>/dev/null || echo "(no platforms dir)"
+          echo "ANDROID_HOME=${ANDROID_HOME}" >> $GITHUB_ENV
+          echo "ANDROID_SDK_ROOT=${ANDROID_HOME}" >> $GITHUB_ENV
+          echo "SDK path: ${ANDROID_HOME}"
+          ls "${ANDROID_HOME}" || echo "SDK dir not found"
+          ls "${ANDROID_HOME}/platforms" 2>/dev/null || echo "(no platforms)"
+          ls "${ANDROID_HOME}/build-tools" 2>/dev/null || echo "(no build-tools)"
+
+      - name: Accept Android licenses
+        run: |
+          yes | "${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null 2>&1 || echo "sdkmanager not available, will rely on gradle auto-download"
 
       - name: Grant gradlew permission
         run: chmod +x gradlew

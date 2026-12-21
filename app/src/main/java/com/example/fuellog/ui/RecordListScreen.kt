@@ -86,7 +86,7 @@ fun RecordListScreen(viewModel: MainViewModel, modifier: Modifier = Modifier) {
                         }
                     }
                 }
-            ),
+            },
             floatingActionButton = {
                 FloatingActionButton(onClick = {
                     editingRecord = null
