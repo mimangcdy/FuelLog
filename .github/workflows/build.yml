@@ -15,13 +15,17 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Set up JDK 17
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: 'temurin'
           java-version: '17'
 
       - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
+        run: |
+          echo "ANDROID_HOME=${ANDROID_SDK_ROOT}" >> $GITHUB_ENV
+          echo "ANDROID_SDK_ROOT=${ANDROID_SDK_ROOT}" >> $GITHUB_ENV
+          echo "Installed SDK platforms:"
+          ls "${ANDROID_SDK_ROOT}/platforms" 2>/dev/null || echo "(no platforms dir)"
 
       - name: Grant gradlew permission
         run: chmod +x gradlew
@@ -29,23 +33,11 @@ jobs:
       - name: Build debug APK
         run: ./gradlew assembleDebug --no-daemon
 
-      - name: Build release APK (unsigned)
-        run: ./gradlew assembleRelease --no-daemon
+      - name: Rename APK
+        run: cp app/build/outputs/apk/debug/app-debug.apk FuelLog-debug.apk
 
-      - name: Rename APKs
-        run: |
-          cp app/build/outputs/apk/debug/app-debug.apk FuelLog-debug.apk
-          cp app/build/outputs/apk/release/app-release-unsigned.apk FuelLog-release-unsigned.apk
-
-      - name: Upload to Release
-        uses: softprops/action-gh-release@v2
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
         with:
-          tag_name: v1.0.0
-          name: "加油记账 v1.0.0"
-          files: |
-            FuelLog-debug.apk
-            FuelLog-release-unsigned.apk
-          draft: false
-          prerelease: false
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          name: FuelLog-debug
+          path: FuelLog-debug.apk
